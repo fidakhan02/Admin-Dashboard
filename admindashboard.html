@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --text: #222;
+      --sidebar-bg: #fff;
+      --card-bg: #eaeaea;
+    }
+    body.dark {
+      --bg: #1e1e1e;
+      --text: #f4f4f4;
+      --sidebar-bg: #2b2b2b;
+      --card-bg: #333;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      height: 100vh;
+    }
+    .sidebar {
+      background-color: var(--sidebar-bg);
+      padding: 20px;
+    }
+    .sidebar h2 {
+      margin-top: 0;
+    }
+    .sidebar ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .sidebar li {
+      margin: 15px 0;
+      cursor: pointer;
+    }
+    #toggle-theme {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      cursor: pointer;
+      background-color: var(--card-bg);
+      border: none;
+      border-radius: 4px;
+      color: var(--text);
+      font-weight: bold;
+    }
+    .main {
+      padding: 20px;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .cards {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Dashboard</h2>
+      <nav>
+        <ul>
+          <li>Home</li>
+          <li>Users</li>
+          <li>Reports</li>
+          <li>Settings</li>
+        </ul>
+      </nav>
+      <button id="toggle-theme">Switch Theme</button>
+    </aside>
+
+    <main class="main">
+      <header>
+        <h1>Admin Panel</h1>
+      </header>
+      <section class="cards">
+        <div class="card">Total Users: 150</div>
+        <div class="card">Revenue: $10,000</div>
+        <div class="card">Tickets: 45</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById("toggle-theme");
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>
